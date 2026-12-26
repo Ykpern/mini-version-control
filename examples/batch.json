@@ -1,0 +1,38 @@
+[
+  {
+    "id": "baseline",
+    "scenario": {
+      "revisions": [
+        {
+          "a.txt": "hello",
+          "b.txt": "hello"
+        },
+        {
+          "a.txt": "changed",
+          "b.txt": null
+        },
+        {
+          "c.txt": "hello"
+        }
+      ]
+    }
+  },
+  {
+    "id": "repeat",
+    "scenario": {
+      "revisions": [
+        {
+          "a.txt": "hello",
+          "b.txt": "hello"
+        },
+        {
+          "a.txt": "changed",
+          "b.txt": null
+        },
+        {
+          "c.txt": "hello"
+        }
+      ]
+    }
+  }
+]
