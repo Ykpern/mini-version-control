@@ -8,20 +8,27 @@ This repository illustrates how revision storage differs from repeatedly copying
 
 The object repository stores file content by digest and creates snapshots from changes. The commit graph independently hashes serialized trees and a parent reference. Walking parent IDs establishes reachability, and checking out a tree resolves its blob IDs back into content.
 
+### Content-addressed commit and checkout
+
+The commit graph reuses content hashes and links each new snapshot to its parent; checkout resolves references rather than copying entire revisions.
+
 ```mermaid
 flowchart TD
-    A["Successive file revisions"]
-    B["Create content objects and trees"]
-    C["Traverse parent-linked commits"]
-    D["History and checkout inventory"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
+    A["Ordered revision patches"] --> B{"Next revision?"}
+    B -->|Yes| C["Copy parent tree or create empty tree"]
+    C --> D{"File patch value"}
+    D -->|Null| E["Remove path from tree"]
+    D -->|Text| F["Hash content into blob ID"]
+    F --> G["Store blob and update tree reference"]
+    E --> H{"More changes in revision?"}
+    G --> H
+    H -->|Yes| D
+    H -->|No| I["Hash tree and parent into commit ID"]
+    I --> B
+    B -->|No| J["Walk parent chain from head"]
+    J --> K["Resolve latest tree blob references"]
+    K --> L["Reachable commits and checkout contents"]
 ```
-
-The two branches use the same input. `snapshot_graph.py` contributes its own findings to the report assembled by `revision_replay.py`, so the results can be inspected side by side.
 
 ## Getting started
 
