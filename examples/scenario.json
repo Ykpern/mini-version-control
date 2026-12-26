@@ -1,0 +1,15 @@
+{
+  "revisions": [
+    {
+      "a.txt": "hello",
+      "b.txt": "hello"
+    },
+    {
+      "a.txt": "changed",
+      "b.txt": null
+    },
+    {
+      "c.txt": "hello"
+    }
+  ]
+}
